@@ -3,75 +3,91 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f8f7f4">
-    <meta name="description" content="A little more about Jan (ItzSnufi), a student, programmer, Android modder and Linux enthusiast from Hamburg.">
-    <title>About Jan — ItzSnufi</title>
+    <meta name="theme-color" content="#f3f8f2">
+    <meta name="description" content="a little more about jan from hamburg and what he gets up to">
+    <title>about jan itzsnufi</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">skip to content</a>
+
     <header class="site-header">
-      <a class="brand" href="index.html" aria-label="ItzSnufi home">
-        <span>itzsnufi<span class="brand-domain">.com</span></span>
-      </a>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html" aria-current="page">About</a>
-        <a href="projects.html">Projects</a>
-        <a href="contact.html">Contact</a>
+      <a class="brand" href="index.html" aria-label="itzsnufi home">itzsnufi</a>
+      <nav class="site-nav" aria-label="main navigation">
+        <a href="index.html">home</a>
+        <a href="about.html" aria-current="page">about</a>
+        <a href="projects.html">projects</a>
+        <a href="contact.html">say hi</a>
       </nav>
-      <span class="header-status">Hamburg · Germany</span>
+      <div class="header-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>hamburg probably eating or playing badminton</span>
+      </div>
     </header>
 
     <main id="main" class="page-main">
       <section class="page-heading">
-        <p class="eyebrow"><span class="eyebrow-line"></span> THE PERSON BEHIND THE TERMINAL</p>
-        <h1>About <span class="text-accent">me</span></h1>
-        <p class="page-lede">A human-readable README. No installation required.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> the person behind the username</p>
+        <h1>about <span>me</span></h1>
+        <p class="page-lede">the short version is im a student who likes figuring out how things work<br>the longer version is below</p>
       </section>
 
       <div class="about-layout">
-        <section class="panel about-story">
-          <p class="eyebrow">HELLO, WORLD</p>
-          <h2>I'm Jan — most people online know me as ItzSnufi.</h2>
-          <p>I'm a student at Stadtteilschule Bergstedt in Hamburg, Germany. I'm pretty nice, a little introverted, and happiest when I have a project to tinker with and something good to eat.</p>
-          <p>My main thing is programming: low-level code, Android modding, Linux and whatever interesting problem I find next. I like understanding how things work under the hood — and occasionally making them work in a completely different way.</p>
-          <p>When I'm away from the keyboard, you'll probably find me playing badminton, eating, or thinking about the code I should be writing.</p>
+        <section class="about-story">
+          <p class="eyebrow">hi im jan</p>
+          <h2>most people online know me as itzsnufi</h2>
+          <p>i go to school in hamburg and im actually pretty nice just a little introverted until theres something interesting to work on</p>
+          <p>i spend a lot of my free time programming modding android and poking around in linux i like knowing whats happening under the hood instead of just hoping the button does the thing</p>
+          <p>when im not at my computer im probably playing badminton eating or thinking about the code i should be writing</p>
         </section>
 
-        <aside class="panel profile-card">
-          <div class="avatar-placeholder"><span>J</span><small>JAN<br>HAMBURG</small></div>
-          <div class="profile-name"><h2>Jan</h2><span>@ItzSnufi</span></div>
-          <p class="profile-pronouns">he / him</p>
+        <aside class="profile-card" aria-label="jan at a glance">
+          <div class="profile-mark" aria-hidden="true"><span>j</span></div>
+          <div class="profile-name"><h2>jan</h2><span>itzsnufi</span></div>
+          <p class="profile-pronouns">he him</p>
           <dl class="profile-facts">
-            <div><dt>BASE</dt><dd>Hamburg, Germany</dd></div>
-            <div><dt>DOING</dt><dd>Student & developer</dd></div>
-            <div><dt>LIKES</dt><dd>Linux, badminton, food</dd></div>
+            <div><dt>based</dt><dd>hamburg germany</dd></div>
+            <div><dt>currently</dt><dd>student and developer</dd></div>
+            <div><dt>off screen</dt><dd>badminton and food</dd></div>
           </dl>
         </aside>
       </div>
 
-      <section class="panel about-bottom">
+      <section class="tool-section" aria-labelledby="tool-title">
         <div>
-          <p class="eyebrow">THE TOOLBOX</p>
-          <h2>Languages I'm comfortable with</h2>
-          <p>From close-to-the-metal experiments to the scripts that make life easier.</p>
+          <p class="eyebrow">the toolbox</p>
+          <h2 id="tool-title">languages i use</h2>
+          <p>some close to the hardware some for making small jobs less annoying</p>
         </div>
-        <div class="tag-list tag-list-large" aria-label="Programming languages">
-          <span>C</span><span>C++</span><span>Rust</span><span>Go</span><span>Python</span><span>Java</span><span>Kotlin</span><span>Assembly</span><span>TypeScript</span>
+        <div class="tag-list" aria-label="programming languages">
+          <span class="tag">c</span><span class="tag">c++</span><span class="tag">rust</span>
+          <span class="tag">go</span><span class="tag">python</span><span class="tag">java</span>
+          <span class="tag">kotlin</span><span class="tag">assembly</span><span class="tag">typescript</span>
         </div>
       </section>
 
-      <section class="values-row" aria-label="A few more things about Jan">
-        <article><span class="value-number">01</span><h3>Build it myself</h3><p>I want to understand the code I ship, not just prompt a machine and hope for the best.</p></article>
-        <article><span class="value-number">02</span><h3>Make it stable</h3><p>Getting a thing to boot is fun. Getting it to keep working is the real achievement.</p></article>
-        <article><span class="value-number">03</span><h3>Keep learning</h3><p>There is always another layer underneath. That's the fun part (and sometimes the bug).</p></article>
+      <section class="principles" aria-label="a few things jan cares about">
+        <article>
+          <span class="principle-number">01</span>
+          <h3>understand the thing</h3>
+          <p>i like knowing why something works not just that it works</p>
+        </article>
+        <article>
+          <span class="principle-number">02</span>
+          <h3>make it useful</h3>
+          <p>getting it to boot is fun getting it to keep working is better</p>
+        </article>
+        <article>
+          <span class="principle-number">03</span>
+          <h3>keep messing around</h3>
+          <p>there is always another layer underneath and usually another bug too</p>
+        </article>
       </section>
     </main>
 
     <footer class="site-footer">
-      <span>Personal notes and work by Jan.</span>
-      <span><a href="contact.html">Say hi</a><span class="meta-separator"> · </span><a href="https://github.com/developersnufi" target="_blank" rel="noreferrer">GitHub ↗</a></span>
+      <span>made by jan in hamburg</span>
+      <a href="contact.html">say hi</a>
     </footer>
   </body>
 </html>
