@@ -15,16 +15,26 @@
   const gameContext = badmintonCanvas.getContext("2d");
   const gameWidth = badmintonCanvas.width;
   const gameHeight = badmintonCanvas.height;
+  const gameGreen = getComputedStyle(document.documentElement).getPropertyValue("--green").trim();
+  const keysPressed = {};
+  const badmintonControlKeys = new Set(["w", "s", "arrowup", "arrowdown"]);
   const game = {
     ballX: gameWidth / 2,
     ballY: gameHeight / 2,
     ballSpeedX: 3,
     ballSpeedY: 2,
-    playerY: gameHeight / 2,
-    botY: gameHeight / 2,
-    animation: 0
+    playerOneY: gameHeight / 2,
+    playerTwoY: gameHeight / 2,
+    scores: [0, 0],
+    trail: [],
+    animation: 0,
+    roundTimeout: 0,
+    winnerMessage: "",
+    isPlaying: false,
+    lastFrameTime: 0
   };
   let badmintonClicks = 0;
+  let badmintonCloseTimeout = 0;
   let panicSequence = "";
   let lastFocusedElement;
   let stickerX = 0;
@@ -110,80 +120,170 @@
     }
   }
 
-  function drawGame() {
-    if (!gameContext) return;
+  function resetBall(direction) {
+    game.ballX = gameWidth / 2;
+    game.ballY = gameHeight / 2;
+    game.ballSpeedX = direction;
+    game.ballSpeedY = Math.random() > 0.5 ? 2 : -2;
+    game.trail = [];
+  }
 
-    const styles = getComputedStyle(document.documentElement);
-    const green = styles.getPropertyValue("--green").trim();
-    const white = styles.getPropertyValue("--white").trim();
-    const paddleHeight = 54;
-    const paddleWidth = 8;
-
-    gameContext.clearRect(0, 0, gameWidth, gameHeight);
-    gameContext.fillStyle = green;
-    gameContext.fillRect(18, game.playerY - paddleHeight / 2, paddleWidth, paddleHeight);
-    gameContext.fillRect(gameWidth - 26, game.botY - paddleHeight / 2, paddleWidth, paddleHeight);
-    gameContext.beginPath();
-    gameContext.arc(game.ballX, game.ballY, 7, 0, Math.PI * 2);
-    gameContext.fillStyle = white;
-    gameContext.fill();
-
-    game.ballX += game.ballSpeedX;
-    game.ballY += game.ballSpeedY;
-    game.botY += (game.ballY - game.botY) * 0.055;
-
-    if (game.ballY <= 7 || game.ballY >= gameHeight - 7) game.ballSpeedY *= -1;
-
-    if (
-      game.ballSpeedX < 0 &&
-      game.ballX <= 28 &&
-      Math.abs(game.ballY - game.playerY) <= paddleHeight / 2
-    ) {
-      game.ballSpeedX *= -1;
-    } else if (
-      game.ballSpeedX > 0 &&
-      game.ballX >= gameWidth - 28 &&
-      Math.abs(game.ballY - game.botY) <= paddleHeight / 2
-    ) {
-      game.ballSpeedX *= -1;
+  function awardPoint(playerIndex) {
+    game.scores[playerIndex] += 1;
+    if (game.scores[playerIndex] < 7) {
+      resetBall(playerIndex === 0 ? -3 : 3);
+      return;
     }
 
-    if (game.ballX < 0 || game.ballX > gameWidth) {
-      const ballPassedLeftPaddle = game.ballX < 0;
-      game.ballX = gameWidth / 2;
-      game.ballY = gameHeight / 2;
-      game.ballSpeedX = ballPassedLeftPaddle ? 3 : -3;
-      game.ballSpeedY = Math.random() > 0.5 ? 2 : -2;
+    const winner = playerIndex === 0 ? "left" : "right";
+    game.winnerMessage = `${winner} player wins the rally`;
+    resetBall(0);
+    game.ballSpeedY = 0;
+    game.roundTimeout = window.setTimeout(() => {
+      game.scores = [0, 0];
+      game.winnerMessage = "";
+      game.playerOneY = gameHeight / 2;
+      game.playerTwoY = gameHeight / 2;
+      resetBall(Math.random() > 0.5 ? 3 : -3);
+      game.lastFrameTime = 0;
+      game.roundTimeout = 0;
+    }, 2000);
+  }
+
+  function drawGame(timestamp = 0) {
+    if (!gameContext || !game.isPlaying) return;
+
+    const paddleHeight = 54;
+    const paddleWidth = 8;
+    const elapsed = game.lastFrameTime ? Math.min(timestamp - game.lastFrameTime, 32) : 16.67;
+    game.lastFrameTime = timestamp;
+
+    gameContext.clearRect(0, 0, gameWidth, gameHeight);
+    gameContext.fillStyle = gameGreen;
+    gameContext.font = '700 18px "Inter", sans-serif';
+    gameContext.textAlign = "center";
+    gameContext.textBaseline = "top";
+    gameContext.fillText(`${game.scores[0]} : ${game.scores[1]}`, gameWidth / 2, 12);
+    gameContext.fillRect(18, game.playerOneY - paddleHeight / 2, paddleWidth, paddleHeight);
+    gameContext.fillRect(gameWidth - 26, game.playerTwoY - paddleHeight / 2, paddleWidth, paddleHeight);
+
+    for (let index = 0; index < game.trail.length; index += 1) {
+      const point = game.trail[index];
+      gameContext.beginPath();
+      gameContext.arc(point.x, point.y, 3 + index * 0.6, 0, Math.PI * 2);
+      gameContext.fillStyle = `rgba(230, 255, 0, ${(index + 1) / game.trail.length * 0.22})`;
+      gameContext.fill();
+    }
+
+    gameContext.beginPath();
+    gameContext.arc(game.ballX, game.ballY, 7, 0, Math.PI * 2);
+    gameContext.fillStyle = "#E6FF00";
+    gameContext.fill();
+    gameContext.strokeStyle = gameGreen;
+    gameContext.lineWidth = 1;
+    gameContext.stroke();
+
+    if (game.winnerMessage) {
+      gameContext.fillStyle = gameGreen;
+      gameContext.font = '700 15px "Inter", sans-serif';
+      gameContext.textBaseline = "middle";
+      gameContext.fillText(game.winnerMessage, gameWidth / 2, gameHeight / 2);
+    } else {
+      const playerOneMovement = (keysPressed.w ? -1 : 0) + (keysPressed.s ? 1 : 0);
+      const playerTwoMovement = (keysPressed.arrowup ? -1 : 0) + (keysPressed.arrowdown ? 1 : 0);
+      const movement = elapsed * 0.32;
+
+      game.playerOneY = Math.max(
+        paddleHeight / 2,
+        Math.min(gameHeight - paddleHeight / 2, game.playerOneY + playerOneMovement * movement)
+      );
+      game.playerTwoY = Math.max(
+        paddleHeight / 2,
+        Math.min(gameHeight - paddleHeight / 2, game.playerTwoY + playerTwoMovement * movement)
+      );
+
+      game.trail.push({ x: game.ballX, y: game.ballY });
+      if (game.trail.length > 5) game.trail.shift();
+
+      game.ballX += game.ballSpeedX;
+      game.ballY += game.ballSpeedY;
+
+      if (game.ballY <= 7 || game.ballY >= gameHeight - 7) game.ballSpeedY *= -1;
+
+      if (
+        game.ballSpeedX < 0 &&
+        game.ballX <= 28 &&
+        Math.abs(game.ballY - game.playerOneY) <= paddleHeight / 2
+      ) {
+        game.ballSpeedX *= -1;
+      } else if (
+        game.ballSpeedX > 0 &&
+        game.ballX >= gameWidth - 28 &&
+        Math.abs(game.ballY - game.playerTwoY) <= paddleHeight / 2
+      ) {
+        game.ballSpeedX *= -1;
+      }
+
+      if (game.ballX < 0) {
+        awardPoint(1);
+      } else if (game.ballX > gameWidth) {
+        awardPoint(0);
+      }
     }
 
     game.animation = requestAnimationFrame(drawGame);
   }
 
   function setPlayerPosition(event) {
+    if (!game.isPlaying || game.winnerMessage) return;
+
     const bounds = badmintonCanvas.getBoundingClientRect();
-    game.playerY = Math.max(
+    const position = Math.max(
       27,
       Math.min(gameHeight - 27, ((event.clientY - bounds.top) / bounds.height) * gameHeight)
     );
+
+    if (event.clientX < bounds.left + bounds.width / 2) {
+      game.playerOneY = position;
+    } else {
+      game.playerTwoY = position;
+    }
   }
 
+  badmintonCanvas.addEventListener("pointerdown", setPlayerPosition);
   badmintonCanvas.addEventListener("pointermove", setPlayerPosition);
 
   function openBadmintonGame() {
+    if (badmintonCloseTimeout) window.clearTimeout(badmintonCloseTimeout);
+    badmintonCloseTimeout = 0;
     lastFocusedElement = document.activeElement;
     badmintonOverlay.hidden = false;
     requestAnimationFrame(() => badmintonOverlay.classList.add("is-visible"));
-    game.ballX = gameWidth / 2;
-    game.ballY = gameHeight / 2;
+    game.isPlaying = true;
+    game.scores = [0, 0];
+    game.playerOneY = gameHeight / 2;
+    game.playerTwoY = gameHeight / 2;
+    game.winnerMessage = "";
+    if (game.roundTimeout) window.clearTimeout(game.roundTimeout);
+    game.roundTimeout = 0;
+    game.lastFrameTime = 0;
+    resetBall(3);
     game.animation = requestAnimationFrame(drawGame);
     badmintonClose.focus();
   }
 
   function closeBadmintonGame() {
+    if (!game.isPlaying) return;
+
+    game.isPlaying = false;
+    for (const key of Object.keys(keysPressed)) delete keysPressed[key];
+    if (game.roundTimeout) window.clearTimeout(game.roundTimeout);
+    game.roundTimeout = 0;
     badmintonOverlay.classList.remove("is-visible");
     cancelAnimationFrame(game.animation);
-    window.setTimeout(() => {
+    badmintonCloseTimeout = window.setTimeout(() => {
       badmintonOverlay.hidden = true;
+      badmintonCloseTimeout = 0;
       lastFocusedElement?.focus();
     }, 450);
   }
@@ -215,12 +315,31 @@
     }, 450);
   }
 
+  function clearPressedKeys() {
+    for (const key of Object.keys(keysPressed)) delete keysPressed[key];
+  }
+
+  window.addEventListener("blur", clearPressedKeys);
+  document.addEventListener("keyup", (event) => {
+    const key = event.key.toLowerCase();
+    if (game.isPlaying && badmintonControlKeys.has(key)) event.preventDefault();
+    delete keysPressed[key];
+  });
+
   panicClose.addEventListener("click", closePanicOverlay);
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       if (!badmintonOverlay.hidden) closeBadmintonGame();
       if (!panicOverlay.hidden) closePanicOverlay();
       panicSequence = "";
+    }
+
+    const key = event.key.toLowerCase();
+    if (game.isPlaying && badmintonControlKeys.has(key)) {
+      event.preventDefault();
+      keysPressed[key] = true;
+      panicSequence = "";
+      return;
     }
 
     if (!panicOverlay.hidden || !badmintonOverlay.hidden) return;

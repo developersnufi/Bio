@@ -1041,8 +1041,13 @@ p {
   height: auto;
   margin-bottom: 16px;
   border-radius: 24px;
-  background: var(--page);
+  background: var(--surface);
   touch-action: none;
+}
+
+.badminton-panel .badminton-controls {
+  margin: 0 0 12px;
+  color: var(--green);
 }
 
 .badminton-panel p {
