@@ -21,7 +21,9 @@
       </nav>
       <div class="header-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>hamburg probably eating or playing badminton</span>
+        <span class="header-status-copy">
+          <span id="header-status-text">hamburg probably eating or playing </span><button class="badminton-trigger" id="badminton-trigger" type="button">badminton</button>
+        </span>
       </div>
     </header>
 
@@ -65,5 +67,22 @@
       <span>made by jan in hamburg</span>
       <a href="index.html">back home</a>
     </footer>
+    <div class="feature-overlay badminton-overlay" id="badminton-overlay" hidden>
+      <section class="feature-panel badminton-panel" role="dialog" aria-modal="true" aria-labelledby="badminton-title">
+        <h2 id="badminton-title">badminton</h2>
+        <div class="badminton-labels" aria-hidden="true"><span>you</span><span>jan bot</span></div>
+        <canvas id="badminton-canvas" width="480" height="240" aria-label="move your paddle with a mouse or touch"></canvas>
+        <p>told you my badminton needs work</p>
+        <button class="button button-secondary" id="badminton-close" type="button">close</button>
+      </section>
+    </div>
+    <div class="feature-overlay panic-overlay" id="panic-overlay" hidden>
+      <section class="panic-card" role="alertdialog" aria-modal="true" aria-labelledby="panic-title" aria-describedby="panic-copy">
+        <h2 id="panic-title">kernel panic</h2>
+        <p id="panic-copy">i literally asked for no kernel panics without context on the contact page</p>
+        <button class="button panic-reboot" id="panic-close" type="button">reboot back to green</button>
+      </section>
+    </div>
+    <script src="interactive-easter-eggs.js" defer></script>
   </body>
 </html>
