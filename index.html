@@ -3,34 +3,35 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#f4f9f4">
-    <meta name="description" content="jan aus hamburg, online meistens itzsnufi. schüler, bastler und programmierer mit zu vielen nebenprojekten">
-    <title>hey, ich bin jan · itzsnufi</title>
+    <meta name="theme-color" content="#f3f8f2">
+    <meta name="description" content="jan aus hamburg online meistens itzsnufi schüler bastler und programmierer mit zu vielen nebenprojekten">
+    <title>hey ich bin jan itzsnufi</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
       :root {
         color-scheme: light;
-        --page: #f4f9f4;
-        --surface: #e6f2e8;
-        --surface-strong: #d6ead9;
-        --surface-soft: #edf5ed;
+        --page: #f3f8f2;
+        --surface: #e2efe0;
+        --surface-strong: #cbe3c7;
         --ink: #20372a;
         --muted: #52685a;
         --faint: #718578;
-        --green: #1e6b3b;
-        --green-hover: #185b31;
+        --green: #1b5e32;
+        --green-hover: #1b5e32;
         --white: #fff;
         --display: "Plus Jakarta Sans", "Inter", sans-serif;
         --body: "Inter", "Helvetica Neue", Arial, sans-serif;
-        --spring: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        --spring: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       *,
       *::before,
       *::after {
         box-sizing: border-box;
+        border: none;
+        box-shadow: none;
       }
 
       html {
@@ -133,6 +134,7 @@
         flex: 0 0 auto;
         border-radius: 50%;
         background: var(--green);
+        animation: breathe 3s ease-in-out infinite;
       }
 
       .hero {
@@ -207,9 +209,22 @@
         transition: var(--spring);
       }
 
+      .button,
+      .contact-link,
+      .tile {
+        transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+
       .button:hover,
-      .contact-link:hover {
-        transform: translateY(-3px) scale(1.02);
+      .contact-link:hover,
+      .tile:hover {
+        transform: scale(1.02);
+        border-radius: 24px 36px 24px 36px;
+      }
+
+      .button:active,
+      .contact-link:active {
+        transform: scale(0.96);
       }
 
       .button-primary {
@@ -227,7 +242,7 @@
       }
 
       .button-secondary:hover {
-        background: #c9e2ce;
+        background: var(--surface);
       }
 
       .hero-sticker {
@@ -244,14 +259,6 @@
         background: var(--surface-strong);
         text-align: center;
         transform: rotate(4deg);
-      }
-
-      .hero-sticker::before {
-        position: absolute;
-        inset: 14px;
-        border: 1px solid rgb(30 107 59 / 18%);
-        border-radius: 49% 51% 47% 53% / 50% 56% 44% 50%;
-        content: "";
       }
 
       .sticker-label {
@@ -309,13 +316,8 @@
         min-height: 245px;
         overflow: hidden;
         padding: 28px;
-        border-radius: 32px;
+        border-radius: 40px 16px 40px 16px;
         background: var(--surface);
-        transition: var(--spring);
-      }
-
-      .tile:hover {
-        transform: translateY(-4px) scale(1.01);
       }
 
       .tile-os {
@@ -326,28 +328,23 @@
 
       .tile-award {
         grid-column: span 5;
-        background: var(--green);
-        color: var(--white);
+        border-radius: 40px 40px 12px 40px;
+        background: var(--surface-strong);
       }
 
       .tile-likes {
         grid-column: span 5;
-        background: var(--surface-soft);
+        border-radius: 16px 40px 16px 40px;
       }
 
       .tile-languages {
         grid-column: span 7;
-        background: var(--surface);
+        border-radius: 32px 48px 24px 48px;
       }
 
       .tile-kicker {
         margin-bottom: 22px;
         color: var(--muted);
-      }
-
-      .tile-award .tile-kicker,
-      .tile-award .tile-copy {
-        color: rgb(255 255 255 / 82%);
       }
 
       .tile h3 {
@@ -382,7 +379,7 @@
         padding: 0 13px;
         border-radius: 9999px;
         color: var(--green);
-        background: rgb(255 255 255 / 54%);
+        background: var(--surface-strong);
         font-size: 10px;
         font-weight: 600;
       }
@@ -392,8 +389,31 @@
         background: var(--white);
       }
 
+      .award-shape {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 1.6em;
+        height: 1.6em;
+        z-index: -1;
+        opacity: 0.8;
+        pointer-events: none;
+        animation: spin 40s linear infinite;
+      }
+
+      .rank-number {
+        position: relative;
+        display: inline-grid;
+        min-width: 1.05em;
+        min-height: 1.05em;
+        isolation: isolate;
+        place-items: center;
+      }
+
       .award-ranks {
         display: flex;
+        position: relative;
+        z-index: 1;
         align-items: baseline;
         gap: 12px;
         margin: 6px 0 10px;
@@ -411,6 +431,7 @@
 
       .tile-award .tile-copy {
         max-width: 290px;
+        color: var(--muted);
       }
 
       .tile-likes h3 {
@@ -471,7 +492,7 @@
         background: var(--page);
         font-size: 12px;
         font-weight: 700;
-        transition: var(--spring);
+        transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
 
       .contact-link span:last-child {
@@ -497,6 +518,29 @@
       .site-footer a {
         color: var(--green);
         font-weight: 600;
+      }
+
+      @keyframes breathe {
+        0%,
+        100% {
+          opacity: 0.55;
+          transform: scale(0.88);
+        }
+
+        50% {
+          opacity: 1;
+          transform: scale(1.12);
+        }
+      }
+
+      @keyframes spin {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
       }
 
       @media (max-width: 850px) {
@@ -610,7 +654,6 @@
           grid-column: 1;
           min-height: auto;
           padding: 25px;
-          border-radius: 28px;
         }
 
         .tile-os,
@@ -652,6 +695,8 @@
         *::after {
           scroll-behavior: auto !important;
           transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
         }
       }
     </style>
@@ -669,7 +714,7 @@
       </nav>
       <div class="header-status">
         <span class="status-dot" aria-hidden="true"></span>
-        <span>hamburg · wahrscheinlich gerade am essen oder badminton spielen</span>
+        <span>hamburg wahrscheinlich gerade am essen oder badminton spielen</span>
       </div>
     </header>
 
@@ -677,8 +722,8 @@
       <section class="hero" id="home" aria-labelledby="hero-title">
         <div class="hero-copy">
           <p class="eyebrow">ein kleines profil aus hamburg</p>
-          <h1 id="hero-title">hey, ich bin jan<br>online meistens <span>itzsnufi</span></h1>
-          <p class="hero-intro">ich geh hier in hamburg zur schule, bin eigentlich ganz nett und manchmal ein bisschen introvertiert<br>am glücklichsten bin ich, wenn ich an irgendwas rumbastle und es danach was gutes zu essen gibt</p>
+          <h1 id="hero-title">hey ich bin jan<br>online meistens <span>itzsnufi</span></h1>
+          <p class="hero-intro">ich geh hier in hamburg zur schule und bin eigentlich ganz nett<br>manchmal ein bisschen introvertiert und am glücklichsten wenn ich rumbastle und es danach was gutes zu essen gibt</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#projekte">was ich so baue</a>
             <a class="button button-secondary" href="#kontakt">quatsch mit mir</a>
@@ -700,7 +745,7 @@
           <article class="tile tile-os">
             <p class="tile-kicker">gerade am basteln</p>
             <h3>ein eigenes betriebssystem für arm</h3>
-            <p class="tile-copy">ich bau nebenbei ein os für arm geräte<br>es hat noch bugs, aber die haben jetzt wenigstens namen</p>
+            <p class="tile-copy">ich bau nebenbei ein os für arm geräte<br>es hat noch bugs und die haben jetzt wenigstens namen</p>
             <div class="tile-tags" aria-label="themen">
               <span class="tag">arm</span>
               <span class="tag">linux</span>
@@ -710,16 +755,26 @@
 
           <article class="tile tile-award">
             <p class="tile-kicker">bundeswettbewerb informatik</p>
-            <p class="award-ranks"><span>12</span><span>in deutschland</span></p>
+            <p class="award-ranks"><span class="rank-number">12<svg class="award-shape" viewBox="0 0 200 200" aria-hidden="true">
+                <defs>
+                  <clipPath id="award-clover">
+                    <circle cx="100" cy="50" r="52"></circle>
+                    <circle cx="150" cy="100" r="52"></circle>
+                    <circle cx="100" cy="150" r="52"></circle>
+                    <circle cx="50" cy="100" r="52"></circle>
+                  </clipPath>
+                </defs>
+                <rect width="200" height="200" fill="#e2efe0" clip-path="url(#award-clover)"></rect>
+              </svg></span><span>in deutschland</span></p>
             <p class="tile-copy">platz eins in hamburg in meinem jahrgang<br>verarbeite ich immer noch</p>
             <div class="tile-tags">
-              <span class="tag">ja, ich freu mich</span>
+              <span class="tag">ja ich freu mich</span>
             </div>
           </article>
 
           <article class="tile tile-likes">
             <p class="tile-kicker">mag ich ziemlich gern</p>
-            <h3>kleine hobbies, große ablenkung</h3>
+            <h3>kleine hobbies große ablenkung</h3>
             <div class="tile-tags">
               <span class="tag">badminton</span>
               <span class="tag">gutes essen</span>
@@ -729,7 +784,7 @@
           </article>
 
           <article class="tile tile-languages">
-            <p class="tile-kicker">sprachen, die ich spreche</p>
+            <p class="tile-kicker">sprachen die ich spreche</p>
             <h3>bei code sind es ein paar mehr</h3>
             <div class="tile-tags" aria-label="programmiersprachen">
               <span class="tag">c</span>
@@ -755,7 +810,7 @@
         </div>
         <div class="contact-links" aria-label="kontakt und profile">
           <a class="contact-link" href="mailto:inquiries@itzsnufi.com">
-            <span>e-mail</span>
+            <span>email</span>
             <span>inquiries@itzsnufi.com</span>
           </a>
           <a class="contact-link" href="https://discord.com/" aria-label="discord öffnen und nach itzsnufis suchen">
@@ -771,7 +826,7 @@
     </main>
 
     <footer class="site-footer">
-      <span>jan aus hamburg · online itzsnufi</span>
+      <span>jan aus hamburg online itzsnufi</span>
       <a href="#home">zurück nach oben</a>
     </footer>
   </body>
