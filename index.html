@@ -1,64 +1,98 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="I'm Jan-Lukas, online as ItzSnufi. Software developer from Hamburg, Linux enthusiast, and always working on something new.">
-  <title>ItzSnufi — Jan-Lukas</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="wordmark" href="index.html" aria-label="ItzSnufi home">
-        <span class="mark">IS</span>
-        <span>ItzSnufi</span>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101311">
+    <meta name="description" content="Meet Jan, aka ItzSnufi: Android modder, Linux enthusiast, low-level developer and professional bug negotiator.">
+    <title>ItzSnufi — code, hardware & questionable sleep schedules</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ItzSnufi home">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>itzsnufi<span class="brand-domain">.com</span></span>
       </a>
-      <div class="topbar-actions">
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="index.html" aria-current="page">Home</a>
-          <a href="about.html">About</a>
-          <a href="now.html">Now</a>
-          <a href="links.html">Links</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-        <button class="theme-toggle" type="button" data-theme-toggle>Dark mode</button>
-      </div>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <span class="header-status"><span class="status-dot"></span> probably debugging</span>
     </header>
 
-    <main>
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="eyebrow"><span class="status-dot"></span> Software developer · Hamburg</div>
-        <h1 id="hero-title"><span class="gradient-text">I'm Jan-Lukas.</span><br><span class="gradient-text">Online, I'm ItzSnufi.</span></h1>
-        <p class="hero-copy">I like making things. There's usually <strong>code</strong> involved, and somehow the number of open tabs keeps exceeding the number of ideas.</p>
-        <div class="hero-actions">
-          <a class="primary-link" href="about.html">Meet the tab hoarder <span aria-hidden="true">↗</span></a>
-          <a class="text-link" href="now.html">Current side quest</a>
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> LOW-LEVEL DEV // HUMAN VERSION</p>
+          <h1>Hi, I'm Jan.<br>I make devices <span class="text-accent">do things.</span></h1>
+          <p class="hero-intro">Online, I'm <strong>ItzSnufi</strong> — an Android modder, Linux freak and developer who keeps asking, “what if I built the whole thing myself?”</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="projects.html">See what I'm building <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="about.html">A bit more about me <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-meta">
+            <span>he / him</span><span class="meta-separator">·</span><span>Hamburg, Germany</span><span class="meta-separator">·</span><span>powered by snacks</span>
+          </div>
+        </div>
+
+        <div class="chat-window" aria-label="A little introduction in chat form">
+          <div class="window-bar">
+            <div class="window-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+            <span>jan.exe — quick intro</span>
+            <span class="window-live"><span class="status-dot"></span> online-ish</span>
+          </div>
+          <div class="chat-content">
+            <p class="chat-time">TODAY, SOMEWHERE BETWEEN A BUILD AND A SNACK</p>
+            <div class="message message-other">
+              <span class="message-label">you</span>
+              <p>So, what do you do?</p>
+            </div>
+            <div class="message message-me">
+              <span class="message-label">jan <span>· itzsnufi</span></span>
+              <p>I write code for Android, Linux, ARM devices and Raspberry Pis.</p>
+            </div>
+            <div class="message message-other">
+              <span class="message-label">you</span>
+              <p>And when it works?</p>
+            </div>
+            <div class="message message-me">
+              <span class="message-label">jan <span>· itzsnufi</span></span>
+              <p>I look for a more complicated thing to break. It's called a hobby.</p>
+            </div>
+            <div class="chat-cursor" aria-hidden="true"><span></span> probably typing a commit message...</div>
+          </div>
         </div>
       </section>
 
-      <section class="home-note" aria-label="Currently working on">
-        <span class="section-index">Currently</span>
-        <p>Building an operating system for ARM phones. The phone has not asked for this, but here we are.</p>
-        <a class="text-link" href="now.html">Follow the side quest <span aria-hidden="true">↗</span></a>
+      <section class="home-grid" aria-label="A quick snapshot">
+        <article class="panel snapshot-panel">
+          <p class="eyebrow">CURRENTLY LOADING</p>
+          <h2>One very ambitious OS.</h2>
+          <p>I'm building my own operating system for ARM devices. It is a work in progress, which is a developer way of saying “there are bugs, but they have names now.”</p>
+          <a class="text-link" href="projects.html">More projects <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="panel fact-panel">
+          <p class="eyebrow">A THING I'M PROUD OF</p>
+          <p class="big-stat">#12</p>
+          <p>in the latest German Federal Computer Science Competition — and #1 in Hamburg in my year group.</p>
+        </article>
+        <article class="panel stack-panel">
+          <p class="eyebrow">LANGUAGES I SPEAK</p>
+          <div class="tag-list" aria-label="Programming languages">
+            <span>C</span><span>C++</span><span>Rust</span><span>Go</span><span>Python</span><span>Java</span><span>Kotlin</span><span>Assembly</span><span>TypeScript</span>
+          </div>
+          <p class="small-note">Also human. Usually.</p>
+        </article>
       </section>
     </main>
 
-    <footer>
-      <span>Jan-Lukas · ItzSnufi · Hamburg</span>
-      <a href="https://itzsnufi.com">itzsnufi.com ↗</a>
+    <footer class="site-footer">
+      <span>Made by Jan, probably during a compile.</span>
+      <span><a href="contact.html">Say hi</a><span class="meta-separator"> · </span><a href="https://github.com/developersnufi" target="_blank" rel="noreferrer">GitHub ↗</a></span>
     </footer>
-  </div>
-  <dialog class="site-note" aria-labelledby="site-note-title" data-site-note>
-    <p class="eyebrow"><span class="status-dot"></span> A quick note</p>
-    <h2 id="site-note-title">Made with AI.</h2>
-    <p>This site was made with AI. I'm still learning how to build web apps, and my earlier attempts didn't look very good, so I got some help turning this into something I'm happier with. It's still a work in progress.</p>
-    <form method="dialog"><button class="primary-link" type="submit">Got it <span aria-hidden="true">↗</span></button></form>
-  </dialog>
-  <script src="script.js" defer></script>
-</body>
+  </body>
 </html>

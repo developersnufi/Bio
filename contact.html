@@ -1,58 +1,69 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f8f4">
-  <meta name="description" content="Get in touch with Jan-Lukas about anything, from projects and Linux to a quick hello.">
-  <title>Contact — ItzSnufi</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="page-shell">
-    <header class="topbar">
-      <a class="wordmark" href="index.html" aria-label="ItzSnufi home"><span class="mark">IS</span><span>ItzSnufi</span></a>
-      <div class="topbar-actions">
-        <nav class="nav-links" aria-label="Main navigation">
-          <a href="index.html">Home</a>
-          <a href="about.html">About</a>
-          <a href="now.html">Now</a>
-          <a href="links.html">Links</a>
-          <a href="contact.html" aria-current="page">Contact</a>
-        </nav>
-        <button class="theme-toggle" type="button" data-theme-toggle>Dark mode</button>
-      </div>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101311">
+    <meta name="description" content="Get in touch with Jan (ItzSnufi) by email, Discord, phone or through his public profiles.">
+    <title>Contact — ItzSnufi</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="ItzSnufi home">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <span>itzsnufi<span class="brand-domain">.com</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="projects.html">Projects</a>
+        <a href="contact.html" aria-current="page">Contact</a>
+      </nav>
+      <span class="header-status"><span class="status-dot"></span> probably debugging</span>
     </header>
 
-    <main class="page-main">
-      <header class="page-heading">
-        <div class="eyebrow"><span class="status-dot"></span> Contact</div>
-        <h1><span class="gradient-text">Got a question?</span><br><span class="gradient-text">Send it my way.</span></h1>
-        <p class="hero-copy">Projects, Linux rabbit holes, Android apps, open-source ideas, or something completely different: you can email me about anything. No form, no ticket queue, no boss music.</p>
-      </header>
-
-      <section class="content-section" aria-labelledby="email-title">
-        <div class="section-index"><span>01</span> Email</div>
-        <div>
-          <h2 id="email-title"><span class="gradient-text">The inbox is this way.</span></h2>
-          <p class="section-copy">Send a message to <a class="contact-email" href="mailto:privat@itzsnufi.com">privat@itzsnufi.com</a>. A little context is helpful; "it doesn't work" is a classic, but not much of a plot.</p>
-          <a class="primary-link contact-cta" href="mailto:privat@itzsnufi.com">Write me an email <span aria-hidden="true">↗</span></a>
-          <p class="page-endnote">I reply when I can. Sometimes the ARM operating system gets the first appointment.</p>
-        </div>
+    <main id="main" class="page-main contact-main">
+      <section class="page-heading">
+        <p class="eyebrow"><span class="eyebrow-line"></span> OPEN A COMMUNICATION CHANNEL</p>
+        <h1>Say <span class="text-accent">hello.</span></h1>
+        <p class="page-lede">Questions, project ideas, badminton recommendations — my inbox is open. Please don't send me a kernel panic without context.</p>
       </section>
+
+      <div class="contact-layout">
+        <section class="panel contact-list" aria-label="Contact details">
+          <a class="contact-item" href="mailto:inquiries@itzsnufi.com">
+            <span class="contact-icon" aria-hidden="true">@</span>
+            <span><small>EMAIL</small><strong>inquiries@itzsnufi.com</strong></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <a class="contact-item" href="tel:+4917623252817">
+            <span class="contact-icon" aria-hidden="true">#</span>
+            <span><small>PHONE</small><strong>+49 176 23252817</strong></span>
+            <span class="contact-arrow" aria-hidden="true">↗</span>
+          </a>
+          <div class="contact-item contact-item-static">
+            <span class="contact-icon" aria-hidden="true">/</span>
+            <span><small>DISCORD</small><strong>itzsnufis</strong></span>
+            <span class="contact-note">username</span>
+          </div>
+        </section>
+
+        <aside class="panel socials-panel">
+          <p class="eyebrow">AROUND THE INTERNET</p>
+          <h2>Find me elsewhere</h2>
+          <a class="social-link" href="https://github.com/developersnufi" target="_blank" rel="noreferrer"><span>GitHub</span><span>@developersnufi ↗</span></a>
+          <a class="social-link" href="https://www.youtube.com/ItzSnufiMinecraft" target="_blank" rel="noreferrer"><span>YouTube</span><span>ItzSnufiMinecraft ↗</span></a>
+          <p class="small-note">More links? I usually share them on Discord.</p>
+        </aside>
+      </div>
+      <p class="contact-footnote"><span class="status-dot"></span> Messages may take a moment. I could be at school, playing badminton, or waiting for something to compile.</p>
     </main>
 
-    <footer><span>Jan-Lukas · ItzSnufi · Hamburg</span><a href="https://itzsnufi.com">itzsnufi.com ↗</a></footer>
-  </div>
-  <dialog class="site-note" aria-labelledby="site-note-title" data-site-note>
-    <p class="eyebrow"><span class="status-dot"></span> A quick note</p>
-    <h2 id="site-note-title">Made with AI.</h2>
-    <p>This site was made with AI. I'm still learning how to build web apps, and my earlier attempts didn't look very good, so I got some help turning this into something I'm happier with. It's still a work in progress.</p>
-    <form method="dialog"><button class="primary-link" type="submit">Got it <span aria-hidden="true">↗</span></button></form>
-  </dialog>
-  <script src="script.js" defer></script>
-</body>
+    <footer class="site-footer">
+      <span>Made by Jan, probably during a compile.</span>
+      <span><a href="index.html">Back home</a><span class="meta-separator"> · </span><a href="https://github.com/developersnufi" target="_blank" rel="noreferrer">GitHub ↗</a></span>
+    </footer>
+  </body>
 </html>
