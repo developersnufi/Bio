@@ -2,26 +2,27 @@
 
 :root {
   color-scheme: light;
-  --page: #f3f8f2;
-  --surface: #e2efe0;
-  --surface-strong: #cbe3c7;
-  --green: #1b5e32;
-  --green-hover: #174f2b;
-  --ink: #20372a;
-  --muted: #52685a;
-  --quiet: #6b806f;
+  --page: #f7f8f3;
+  --surface: #eef2e9;
+  --surface-strong: #dfe9d9;
+  --green: #315f3b;
+  --green-hover: #254b2f;
+  --ink: #17291d;
+  --muted: #485b4d;
+  --quiet: #647665;
   --white: #fff;
+  --outline-variant: #d7dfd4;
+  --shadow-card: 0 2px 6px rgb(23 41 29 / 5%), 0 10px 24px rgb(23 41 29 / 4%);
+  --shadow-raised: 0 5px 12px rgb(23 41 29 / 9%), 0 16px 32px rgb(23 41 29 / 7%);
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --display: "Plus Jakarta Sans", "Inter", sans-serif;
-  --spring: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring: all 0.22s cubic-bezier(0.2, 0, 0, 1);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
-  border: none;
-  box-shadow: none;
 }
 
 html {
@@ -38,9 +39,15 @@ body {
   color: var(--ink);
   background: var(--page);
   font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.7;
+  font-size: 16px;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
+}
+
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
 }
 
 a {
@@ -48,7 +55,8 @@ a {
   text-decoration: none;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 4px;
 }
@@ -81,6 +89,7 @@ p {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  border-bottom: 1px solid var(--outline-variant);
 }
 
 .brand {
@@ -106,7 +115,7 @@ p {
   color: var(--muted);
   font-size: 11px;
   font-weight: 600;
-  transition: var(--spring);
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
 .site-nav a:hover,
@@ -183,20 +192,20 @@ p {
 .contact-link,
 .tile,
 .project-card {
-  transition: var(--spring);
+  transition: transform 0.2s cubic-bezier(0.2, 0, 0, 1), background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .button:hover,
 .contact-link:hover,
 .tile:hover,
 .project-card:hover {
-  transform: scale(1.02);
-  border-radius: 24px 36px 24px 36px;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-raised);
 }
 
 .button:active,
 .contact-link:active {
-  transform: scale(0.96);
+  transform: translateY(0) scale(0.98);
 }
 
 .button {
@@ -206,7 +215,7 @@ p {
   justify-content: center;
   gap: 9px;
   padding: 0 21px;
-  border-radius: 9999px;
+  border-radius: 16px;
   font-size: 12px;
   font-weight: 700;
 }
@@ -365,10 +374,11 @@ p {
   justify-self: end;
   padding: 35px;
   border-radius: 47% 53% 58% 42% / 48% 43% 57% 52%;
-  background: var(--surface-strong);
+  background: linear-gradient(145deg, #e8f0e2, var(--surface-strong));
   text-align: center;
   transform: rotate(3deg);
   transition: var(--spring);
+  box-shadow: var(--shadow-card);
 }
 
 .hero-sticker .note-label {
@@ -1349,6 +1359,32 @@ p {
     justify-content: center;
     padding: 14px 0;
   }
+}
+
+.tile,
+.project-card,
+.profile-card,
+.tool-section,
+.home-bottom,
+.contact-panel,
+.achievement-panel,
+.usb-card {
+  border: 1px solid var(--outline-variant);
+  border-radius: 28px;
+  box-shadow: var(--shadow-card);
+}
+
+.contact-link {
+  border: 1px solid var(--outline-variant);
+  background: var(--page);
+}
+
+.tag {
+  font-size: 11px;
+}
+
+.project-status {
+  font-size: 11px;
 }
 
 @media (prefers-reduced-motion: reduce) {
